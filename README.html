@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChipMetrics — Interview Assignment</title>
+<style>
+  :root {
+    --bg: #fdfdfd;
+    --text: #1a1a2e;
+    --muted: #555;
+    --accent: #2563eb;
+    --accent-light: #dbeafe;
+    --border: #e2e8f0;
+    --card-bg: #fff;
+    --code-bg: #f1f5f9;
+    --green: #16a34a;
+    --green-light: #dcfce7;
+    --amber: #d97706;
+    --amber-light: #fef3c7;
+    --red: #dc2626;
+    --purple: #7c3aed;
+    --purple-light: #ede9fe;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.65;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* ── header ─────────────────────────────────── */
+  header {
+    text-align: center;
+    padding-bottom: 32px;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 36px;
+  }
+  header h1 { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.5px; }
+  header p.subtitle {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+
+  /* ── sections ───────────────────────────────── */
+  section { margin-bottom: 40px; }
+  h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--accent);
+    display: inline-block;
+  }
+  h3 { font-size: 1.1rem; font-weight: 600; margin: 20px 0 8px; }
+  p, li { font-size: 0.97rem; }
+  p { margin-bottom: 10px; }
+  ul, ol { margin: 8px 0 12px 22px; }
+  li { margin-bottom: 4px; }
+
+  /* ── tables ─────────────────────────────────── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 16px;
+    font-size: 0.93rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+  }
+  th {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+  tr:nth-child(even) { background: #f8fafc; }
+
+  /* ── code ────────────────────────────────────── */
+  code {
+    font-family: "SF Mono", "Fira Code", Consolas, monospace;
+    background: var(--code-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.88rem;
+  }
+
+  /* ── callout boxes ──────────────────────────── */
+  .callout {
+    border-left: 4px solid;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 0.93rem;
+  }
+  .callout-info  { border-color: var(--accent); background: var(--accent-light); }
+  .callout-warn  { border-color: var(--amber); background: var(--amber-light); }
+  .callout-good  { border-color: var(--green); background: var(--green-light); }
+  .callout-purple { border-color: var(--purple); background: var(--purple-light); }
+  .callout strong { display: block; margin-bottom: 4px; }
+
+  /* ── page cards ─────────────────────────────── */
+  .page-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 22px;
+    margin: 14px 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .page-card h3 {
+    margin-top: 0;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    vertical-align: middle;
+  }
+  .badge-required { background: var(--accent); color: #fff; }
+  .badge-bonus    { background: var(--amber); color: #fff; }
+
+  /* ── ERD diagram ────────────────────────────── */
+  .erd {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    margin: 16px 0;
+    font-family: "SF Mono", "Fira Code", Consolas, monospace;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  /* ── columns grid ───────────────────────────── */
+  .col-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 12px 0;
+  }
+  @media (max-width: 600px) { .col-grid { grid-template-columns: 1fr; } }
+  .col-grid .item {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-size: 0.9rem;
+  }
+  .col-grid .item strong { color: var(--accent); }
+
+  /* ── checklist ──────────────────────────────── */
+  .checklist { list-style: none; margin-left: 0; }
+  .checklist li { padding: 3px 0; }
+  .checklist li::before { content: "☐ "; color: var(--muted); font-size: 1.1em; }
+
+  /* ── footer ─────────────────────────────────── */
+  footer {
+    text-align: center;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 2px solid var(--border);
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  /* ── mermaid ──────────────────────────────── */
+  pre.mermaid {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    margin: 16px 0;
+    text-align: center;
+  }
+</style>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, theme: 'default' });
+</script>
+</head>
+<body>
+
+<!-- ════════════════════ HEADER ════════════════════ -->
+<header>
+  <h1>ChipMetrics Pricing Intelligence Platform</h1>
+  <p class="subtitle">Interview Assignment &mdash; BI &amp; Internal Applications Developer Intern</p>
+</header>
+
+<!-- ════════════════════ OVERVIEW ════════════════════ -->
+<section>
+  <h2>Overview</h2>
+  <p>
+    You are building <strong>ChipMetrics</strong>, an internal pricing intelligence tool for a
+    fictional semiconductor company. The platform helps sales and operations teams analyze order
+    data and check whether actual transaction prices line up with pre-negotiated customer agreements.
+  </p>
+  <p>
+    You have been provided with <strong>2 CSV datasets</strong> (in the <code>data/</code> folder)
+    that simulate real enterprise data &mdash; messy, inconsistent, and imperfect, just like the
+    real world.
+  </p>
+  <p>
+    Your job: build a <strong>Streamlit web application</strong> that turns this raw data into
+    actionable insights.
+  </p>
+</section>
+
+<!-- ════════════════════ DATASETS ════════════════════ -->
+<section>
+  <h2>Datasets</h2>
+
+  <table>
+    <thead>
+      <tr><th>File</th><th>Description</th><th>Rows</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>customer_orders.csv</code></td><td>CRM order lines &mdash; Jan 2024 to Dec 2025</td><td>~1,270</td></tr>
+      <tr><td><code>pricing_agreements.csv</code></td><td>Contracted pricing tiers by customer and SKU</td><td>~175</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Column Reference</h3>
+
+  <table>
+    <thead><tr><th>File</th><th>Columns</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>customer_orders</code></td>
+        <td><code>order_id</code>, <code>order_line</code>, <code>order_date</code>, <code>ship_date</code>, <code>customer_id</code>, <code>customer_name</code>, <code>customer_type</code>, <code>region</code>, <code>country</code>, <code>sku</code>, <code>product_family</code>, <code>quantity</code>, <code>negotiated_unit_price</code>, <code>total_line_value</code>, <code>order_status</code>, <code>priority</code></td>
+      </tr>
+      <tr>
+        <td><code>pricing_agreements</code></td>
+        <td><code>agreement_id</code>, <code>customer_id</code>, <code>sku</code>, <code>tier_min_qty</code>, <code>tier_max_qty</code>, <code>contracted_price</code>, <code>effective_date</code>, <code>expiry_date</code>, <code>discount_pct</code>, <code>currency</code>, <code>status</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Data Relationships</h3>
+  <pre class="mermaid">
+erDiagram
+    customer_orders {
+        string order_id PK
+        int order_line PK
+        date order_date
+        string customer_id FK
+        string customer_name
+        string customer_type
+        string region
+        string country
+        string sku FK
+        string product_family
+        int quantity
+        float negotiated_unit_price
+        float total_line_value
+        string order_status
+        string priority
+    }
+
+    pricing_agreements {
+        string agreement_id PK
+        string customer_id FK
+        string sku FK
+        int tier_min_qty
+        int tier_max_qty
+        float contracted_price
+        date effective_date
+        date expiry_date
+        float discount_pct
+        string currency
+        string status
+    }
+
+    customer_orders }o--o{ pricing_agreements : "customer_id + sku"
+  </pre>
+
+  <h3>Join Summary</h3>
+  <table>
+    <thead><tr><th>Join</th><th>Left Table</th><th>Right Table</th><th>Join Keys</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Orders &rarr; Pricing</td>
+        <td><code>customer_orders</code></td>
+        <td><code>pricing_agreements</code></td>
+        <td><code>customer_id</code> + <code>sku</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout callout-warn">
+    <strong>Note: The data contains intentional quality issues.</strong>
+    Part of this assignment is identifying and handling them. Not every order will have a matching
+    agreement &mdash; that's expected and realistic. Focus on getting the core analysis working with the
+    data you can clean.
+  </div>
+</section>
+
+<!-- ════════════════════ INDUSTRY CONTEXT ════════════════════ -->
+<section>
+  <h2>Semiconductor Industry Context</h2>
+  <p>If you're new to semiconductors, here's a quick primer on the business domain this data represents.</p>
+
+  <h3>What is pricing compliance?</h3>
+  <p>
+    Semiconductor companies sell chips (microcontrollers, analog ICs, FPGAs, wireless modules, etc.) to many different kinds of customers.
+    Sales teams negotiate prices for specific parts, and those prices should align with pre-negotiated pricing agreements (contracts).
+    <strong>Pricing compliance</strong> means tracking whether the actual transaction prices on orders match the contracted agreement prices.
+    The business goal: catch unauthorized discounts, ensure margin discipline,
+    and prevent sales reps from offering "shadow discounts" that erode profitability.
+  </p>
+
+  <h3>The pricing flow</h3>
+  <ol>
+    <li><strong>Contracted price</strong> &mdash; the negotiated price per customer per SKU, often with volume tiers (in <code>pricing_agreements.contracted_price</code>)</li>
+    <li><strong>Negotiated/quoted price</strong> &mdash; what actually appears on the order (in <code>customer_orders.negotiated_unit_price</code>)</li>
+  </ol>
+  <p>
+    A pricing compliance analysis compares step 2 against step 1 to see if the sales team is following the agreed-upon pricing.
+  </p>
+
+  <h3>Customer types you'll see in the data</h3>
+  <table>
+    <thead>
+      <tr><th>Type</th><th>Full Name</th><th>Role</th><th>Pricing Characteristics</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>OEM</strong></td>
+        <td>Original Equipment Manufacturer</td>
+        <td>Builds the end product (e.g., a car maker, appliance manufacturer)</td>
+        <td>Buys direct, higher per-unit margins, smaller volumes per SKU</td>
+      </tr>
+      <tr>
+        <td><strong>Distributor</strong></td>
+        <td>Channel Partner</td>
+        <td>Buys in volume from the chip company, resells to smaller customers</td>
+        <td>High volume, lower per-unit price, earns margin on resale</td>
+      </tr>
+      <tr>
+        <td><strong>CM</strong></td>
+        <td>Contract Manufacturer</td>
+        <td>Builds products on behalf of OEMs (e.g., assembles circuit boards)</td>
+        <td>Mid-range pricing, tied to OEM demand</td>
+      </tr>
+      <tr>
+        <td><strong>EMS</strong></td>
+        <td>Electronics Manufacturing Services</td>
+        <td>Large-scale manufacturing (e.g., Foxconn, Jabil)</td>
+        <td>Similar to CM but at larger scale</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout callout-info">
+    <strong>Why this matters:</strong>
+    Different customer types pay different prices because of their role in the supply chain, their order volumes,
+    and their negotiating leverage. A pricing compliance analysis is how finance and operations teams ensure the sales
+    organization follows negotiated agreements and that margin isn't leaking through unauthorized discounts.
+    This is the business problem ChipMetrics solves.
+  </div>
+</section>
+
+<!-- ════════════════════ DATA QUALITY ════════════════════ -->
+<section>
+  <h2>Data Quality Expectations</h2>
+  <p>
+    The data is messy &mdash; that's intentional, just like real enterprise data pulled from multiple systems.
+    You'll need to clean and prepare it before analysis.
+    You do <strong>not</strong> need a dedicated data quality page, but we expect you to:
+  </p>
+  <ul>
+    <li>Identify and handle the issues you find</li>
+    <li>Document your cleaning approach in code comments or a brief note in your app</li>
+    <li>Make thoughtful decisions about what to fix vs. flag vs. exclude</li>
+  </ul>
+
+  <h3>Examples of the kinds of issues you might encounter</h3>
+  <p>Explore the data yourself &mdash; this is not a checklist:</p>
+  <ul>
+    <li><strong>Formatting inconsistencies:</strong> The same value represented differently across rows (e.g., a region called <code>Americas</code> in some rows and <code>AMER</code> in others, or dates in different formats like <code>2024-03-15</code> vs <code>03/15/2024</code> vs <code>15-Mar-2024</code>)</li>
+    <li><strong>Duplicate records:</strong> Order rows that appear more than once as exact copies</li>
+    <li><strong>Trailing whitespace:</strong> Strings with stray spaces that break grouping and joins</li>
+    <li><strong>Calculation mismatches:</strong> Does <code>quantity &times; negotiated_unit_price</code> always equal <code>total_line_value</code>? What do you do when it doesn't?</li>
+    <li><strong>Date logic errors:</strong> Agreements where the effective date is <em>after</em> the expiry date (swapped)</li>
+    <li><strong>Unit inconsistencies:</strong> Numeric columns where some rows use a different unit or scale than others (e.g., percentages stored as <code>0.25</code> in most rows but <code>25</code> in others)</li>
+    <li><strong>Unfamiliar values:</strong> Customer types or other categorical fields that you may not immediately recognize &mdash; research before deleting</li>
+  </ul>
+
+  <div class="callout callout-good">
+    <strong>Tip:</strong> Run <code>df.info()</code>, <code>df.describe()</code>, and <code>df['column'].unique()</code>
+    on each file as a starting point. Many issues become obvious just by looking at the data.
+  </div>
+
+  <div class="callout callout-warn">
+    <strong>How you handle data quality will come up in the follow-up interview.</strong>
+  </div>
+</section>
+
+<!-- ════════════════════ THE ASSIGNMENT ════════════════════ -->
+<section>
+  <h2>The Assignment &mdash; One Streamlit Page, Two Sections</h2>
+  <p>
+    Build a <strong>single Streamlit page</strong> with two clearly-labeled sections. The same filter/selector can apply
+    to both sections, or they can have separate ones &mdash; your call.
+  </p>
+
+  <div class="page-card">
+    <h3><span class="badge badge-required">Section 1</span> Order Analytics</h3>
+    <ul>
+      <li>Revenue breakdown by region, product family, and/or customer type</li>
+      <li>Order status distribution (Shipped, Confirmed, Pending, Cancelled, Backordered)</li>
+      <li>Top customers by revenue</li>
+      <li>Interactive Streamlit charts (<code>st.bar_chart</code>, plotly, altair, etc.)</li>
+      <li>At least one filter/selector (e.g., date range, region, customer type, product family)</li>
+    </ul>
+    <div class="callout callout-purple" style="margin-bottom:0">
+      <strong>Think beyond charts.</strong> Anyone can make a bar chart &mdash; we want to see what you <em>notice</em>.
+      Here are the kinds of questions a sales VP would ask:
+      <ul style="margin-top:8px; margin-bottom:0">
+        <li>&ldquo;Are we too dependent on a handful of big customers? What happens if we lose one?&rdquo;</li>
+        <li>&ldquo;Do different customer types (OEM vs Distributor vs CM vs EMS) behave differently in order size or pricing?&rdquo;</li>
+        <li>&ldquo;Which regions or product families are driving the most revenue?&rdquo;</li>
+      </ul>
+      <p style="margin-top:8px; margin-bottom:0">You don't have to answer all of these &mdash; just show that you're thinking about the <em>business</em>, not just the data.</p>
+    </div>
+  </div>
+
+  <div class="page-card">
+    <h3><span class="badge badge-required">Section 2</span> Pricing Compliance</h3>
+    <p>Compare what customers actually paid vs. their contracted prices.</p>
+    <ul>
+      <li>Join orders to pricing agreements on <code>customer_id</code> + <code>sku</code></li>
+      <li>Flag orders where <code>negotiated_unit_price</code> differs from <code>contracted_price</code></li>
+      <li>Show an overall compliance rate (% of orders at or below contracted price)</li>
+      <li>Break down compliance by customer, region, or customer type</li>
+    </ul>
+    <div class="callout callout-info">
+      <strong>Simplified scope:</strong>
+      You do NOT need to match exact quantity tiers &mdash; just compare the negotiated price
+      against any contracted price for that customer/SKU combination.
+    </div>
+    <div class="callout callout-info">
+      <strong>What does &ldquo;compliance&rdquo; mean here?</strong>
+      For each order line that has a matching agreement, compare <code>negotiated_unit_price</code> (what the customer actually paid)
+      against <code>contracted_price</code> (what the agreement says they should pay). At or below = &ldquo;compliant.&rdquo;
+      Above = customer is overpaying. Significantly below = someone may be giving unauthorized discounts.
+    </div>
+    <div class="callout callout-purple">
+      <strong>Go deeper &mdash; questions a pricing manager would ask:</strong>
+      <ul style="margin-top:8px; margin-bottom:0">
+        <li>&ldquo;What's our overall compliance rate?&rdquo;</li>
+        <li>&ldquo;Is compliance different for big customers vs. small ones? Are our largest accounts getting special treatment?&rdquo;</li>
+        <li>&ldquo;Where is the biggest dollar gap between contracted and actual prices?&rdquo;</li>
+      </ul>
+    </div>
+    <div class="callout callout-warn" style="margin-bottom:0">
+      <strong>Watch out for:</strong>
+      Not every order will match to a pricing agreement. Decide how you handle unmatched orders (exclude? show as "no agreement"?) and document your choice.
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ BONUS FEATURES ════════════════════ -->
+<section>
+  <h2>Bonus Features (Optional &mdash; stretch goals)</h2>
+  <p>These are <strong>not required</strong>. Only attempt them if you finish the required sections with time to spare:</p>
+  <div class="col-grid">
+    <div class="item"><strong>Auth mockup</strong> &mdash; login page with role-based views</div>
+    <div class="item"><strong>Data download</strong> &mdash; export cleaned data as CSV</div>
+    <div class="item"><strong>SQL playground</strong> &mdash; write and run queries</div>
+    <div class="item"><strong>LLM integration</strong> &mdash; natural language Q&amp;A</div>
+    <div class="item"><strong>Dockerfile</strong> &mdash; containerized deployment</div>
+    <div class="item"><strong>Caching</strong> &mdash; <code>@st.cache_data</code> for perf</div>
+    <div class="item"><strong>Unit tests</strong> &mdash; for data cleaning functions</div>
+    <div class="item"><strong>Validation framework</strong> &mdash; Great Expectations, pandera</div>
+  </div>
+</section>
+
+<!-- ════════════════════ TECHNICAL ════════════════════ -->
+<section>
+  <h2>Technical Requirements</h2>
+  <table>
+    <tbody>
+      <tr><td style="width:180px"><strong>Language</strong></td><td>Python 3.9+</td></tr>
+      <tr><td><strong>Framework</strong></td><td>Streamlit</td></tr>
+      <tr><td><strong>Data processing</strong></td><td>pandas (required), any additional libraries as needed</td></tr>
+      <tr><td><strong>Charting</strong></td><td>Any Streamlit-compatible library (plotly, altair, matplotlib, built-in)</td></tr>
+      <tr><td><strong>Dependencies</strong></td><td>Include a <code>requirements.txt</code> listing all dependencies</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ════════════════════ AI USAGE ════════════════════ -->
+<section>
+  <h2>Required Deliverable: <code>AI_USAGE.md</code></h2>
+  <p>
+    You <strong>must</strong> include an <code>AI_USAGE.md</code> file documenting your use of AI tools.
+    This is a required part of the submission and will be discussed in the follow-up interview.
+  </p>
+  <p>
+    To make this quick, we've provided a <strong>fill-in template</strong> in <code>AI_USAGE_TEMPLATE.md</code> &mdash;
+    copy it, rename to <code>AI_USAGE.md</code>, and fill in the blanks. Should take 10&ndash;15 minutes.
+  </p>
+  <div class="callout callout-good">
+    <strong>AI tools are encouraged.</strong>
+    We want to see how effectively you use them &mdash; not whether you used them.
+    Using AI well is a skill we value.
+  </div>
+</section>
+
+<!-- ════════════════════ SUBMISSION ════════════════════ -->
+<section>
+  <h2>Submission</h2>
+  <ol>
+    <li>Organize your project with a clear folder structure</li>
+    <li>Ensure <code>streamlit run app.py</code> (or your entry point) works out of the box</li>
+    <li>Include <code>requirements.txt</code> and <code>AI_USAGE.md</code></li>
+    <li>Submit your complete project as a zip file or GitHub repository link</li>
+  </ol>
+
+  <div class="callout callout-purple">
+    <strong>Deadline: 5 days from when you receive this assignment.</strong>
+  </div>
+</section>
+
+<!-- ════════════════════ TIME ════════════════════ -->
+<section>
+  <h2>Time Expectation</h2>
+  <p>
+    This assignment is designed to take approximately <strong>3 hours</strong> with AI tools.
+    The 5-day window gives you flexibility to fit it into your schedule &mdash; we don't expect
+    you to spend multiple days on it.
+  </p>
+  <p>
+    Focus on getting the single page working with clean, readable code and clear business insights.
+    A working app with solid analysis beats a feature-rich app that doesn't run. We care more about
+    the insights you surface and the quality of your code than the number of features you build.
+  </p>
+</section>
+
+<!-- ════════════════════ EVALUATION ════════════════════ -->
+<section>
+  <h2>Evaluation Criteria</h2>
+  <table>
+    <thead><tr><th>Dimension</th><th>What we're looking for</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Data Wrangling</strong></td><td>Did you identify and handle data quality issues thoughtfully?</td></tr>
+      <tr><td><strong>App Functionality</strong></td><td>Does the app run out of the box? Is it interactive?</td></tr>
+      <tr><td><strong>Business Insight</strong></td><td>Do your analyses tell a meaningful story that a VP could act on?</td></tr>
+      <tr><td><strong>Code Quality</strong></td><td>Is the code organized, readable, and well-structured? Do you use caching/modularity where appropriate?</td></tr>
+      <tr><td><strong>AI Usage</strong></td><td>Did you use AI tools effectively and document it honestly?</td></tr>
+      <tr><td><strong>Enterprise Thinking</strong></td><td>Do you show awareness of deployment, scaling, or access-control concerns?</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ════════════════════ TIPS ════════════════════ -->
+<section>
+  <h2>Tips</h2>
+  <ul>
+    <li>Start by loading each CSV in a notebook or Python REPL and running <code>df.info()</code>, <code>df.describe()</code>, <code>df.head()</code> &mdash; you'll spot most issues in 10 minutes</li>
+    <li>Don't try to fix every data issue &mdash; prioritize the ones that affect your analysis</li>
+    <li>Simple and working beats complex and broken</li>
+    <li>Comment your code where the logic isn't obvious</li>
+    <li>The follow-up interview will include questions about your technical decisions, so be prepared to explain your choices</li>
+  </ul>
+</section>
+
+<!-- ════════════════════ SUBMISSION CHECKLIST ════════════════════ -->
+<section>
+  <h2>Submission Checklist</h2>
+  <ul class="checklist">
+    <li>App runs with <code>streamlit run app.py</code></li>
+    <li>Section 1 &mdash; Order Analytics</li>
+    <li>Section 2 &mdash; Pricing Compliance</li>
+    <li>Data cleaning documented in code or app</li>
+    <li><code>requirements.txt</code> included</li>
+    <li><code>AI_USAGE.md</code> included (from template)</li>
+    <li>Project has a clear folder structure</li>
+  </ul>
+</section>
+
+<footer>
+  Good luck! We're excited to see what you build.
+</footer>
+
+</body>
+</html>
